@@ -6976,8 +6976,12 @@ setInterval(()=>{if(PCH&&!document.hidden&&!PCbusy)pcLoad().then(()=>{if(!PCfs)r
 
 /* v95: som e música no Pomodoro do PC */
 function pcAud(){return `<div class="row pca" translate="no">${pcNotiBtn()}${PIPOK?`<button class="btn g" onclick="pipOpen()">🗗 ${PL('Mini janela','Mini window')}</button>`:''}<button class="btn g" onclick="pcTogSnd()" aria-pressed="${!mute}">${mute?'🔇 '+PL('Som desligado','Sound off'):'🔊 '+PL('Som ligado','Sound on')}</button><button class="btn g" onclick="pcTogMus()" aria-pressed="${!musOff}">${musOff?'🔕 '+PL('Música desligada','Music off'):'🎵 '+PL('Música ligada','Music on')}</button></div>`}
-function pcTogSnd(){togMute();render()}
-function pcTogMus(){togMus();render()}
+/* v96b: o botão Som desliga tudo (efeitos e música); ao religar, a música volta junto */
+function pcTogSnd(){const off=!mute;mute=off;try{localStorage.setItem('nfmute',off?'1':'0')}catch(e){}
+ if(off){if(!musOff){musOff=true;try{localStorage.setItem('nfmus','1')}catch(e){}}try{musicStop()}catch(e){}try{mystOff()}catch(e){}try{if(JM&&typeof jmStop=='function')jmStop()}catch(e){}}
+ else{musOff=false;try{localStorage.setItem('nfmus','0')}catch(e){}try{musicStart(1)}catch(e){}}
+ try{audUI()}catch(e){}render()}
+function pcTogMus(){if(musOff&&mute){mute=false;try{localStorage.setItem('nfmute','0')}catch(e){}}togMus();render()}
 /* v95: ficha do monstro no PC */
 function pcMonInfo(){const m=PCH&&PCH.mon;if(!m||!MB[m.id])return;const M=MB[m.id],lv=m.lv||1;
  const t=String(M.lore||'').match(/^Origem:\s*(.*?)\s*Busca:\s*(.*?)\s*(Ataca porque|Ataca por instinto:)\s*(.*)$/);
@@ -6998,27 +7002,28 @@ try{const wk=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessa
 /* mini janela (Picture-in-Picture de documento; nos navegadores sem suporte, uma janelinha comum) */
 var PIPOK=true,PIPW=null;
 async function pipOpen(auto){if(PIPW&&!PIPW.closed){try{PIPW.focus()}catch(e){}return}
- let w=null;try{if(window.documentPictureInPicture)w=await documentPictureInPicture.requestWindow({width:280,height:190})}catch(e){w=null}
- if(!w){if(auto)return;try{w=window.open('','cfpip','popup=yes,width=300,height=210')}catch(e){w=null}}
+ let w=null;try{if(window.documentPictureInPicture)w=await documentPictureInPicture.requestWindow({width:320,height:230})}catch(e){w=null}
+ if(!w){if(auto)return;try{w=window.open('','cfpip','popup=yes,width=320,height=250')}catch(e){w=null}}
  if(!w)return;PIPW=w;const d=w.document;
  d.title='Crimson Forge · Pomodoro';
  d.head.innerHTML=`<meta charset="utf-8"><title>Crimson Forge · Pomodoro</title><link rel="icon" href="${PCICON}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><style>
- html,body{margin:0;height:100%;background:#0b0709;color:#ece8f2;font-family:system-ui,sans-serif;overflow:hidden}
- #pp{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border:3px solid #7a1e16;outline:3px solid #1a0607;outline-offset:-6px}
+ html,body{margin:0;height:100%;background:#0b0709;color:#ece8f2;font-family:system-ui,sans-serif;overflow:auto}
+ #pp{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(10px,3vh);padding:10px;box-sizing:border-box;border:3px solid #7a1e16;outline:3px solid #1a0607;outline-offset:-6px}
  .ph{font:10px/1.2 'Press Start 2P',monospace;color:#f5b942;letter-spacing:1px}
  .tm{font:min(34px,12vw)/1 'Press Start 2P',monospace;color:#fff;text-shadow:3px 3px 0 #000}
- .bt{display:flex;gap:8px}.bt button{font:700 12px/1 system-ui,sans-serif;padding:8px 12px;border:0;cursor:pointer;color:#f4e8d2;background:#1c120c;box-shadow:0 -2px 0 #6a4528,0 2px 0 #6a4528,-2px 0 0 #6a4528,2px 0 0 #6a4528,inset 0 -3px 0 rgba(0,0,0,.3)}
+ .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}.sub{font-size:11px;color:#8e8898;margin-top:-2px}.bt button{font:700 12px/1 system-ui,sans-serif;padding:8px 12px;border:0;cursor:pointer;color:#f4e8d2;background:#1c120c;box-shadow:0 -2px 0 #6a4528,0 2px 0 #6a4528,-2px 0 0 #6a4528,2px 0 0 #6a4528,inset 0 -3px 0 rgba(0,0,0,.3)}
  .bt button.p{background:linear-gradient(#f0cf6a 0 50%,#b8801e 50% 100%);color:#2a1604;box-shadow:0 -2px 0 #4a2c08,0 2px 0 #4a2c08,-2px 0 0 #4a2c08,2px 0 0 #4a2c08}
  .bt button:active{transform:translateY(2px)}
  </style>`;
- d.body.innerHTML='<div id="pp"><div class="ph" id="pph"></div><div class="tm" id="ppt">--:--</div><div class="bt" id="ppb"></div></div>';
+ d.body.innerHTML='<div id="pp"><div class="ph" id="pph"></div><div class="tm" id="ppt">--:--</div><div class="sub" id="pps"></div><div class="bt" id="ppb"></div></div>';
  w.addEventListener('pagehide',()=>{PIPW=null});
  pipSet();let last=0;const loop=()=>{if(!PIPW||PIPW.closed){PIPW=null;return}const n=Date.now();if(n-last>250){last=n;try{pcTickUI();pipSet()}catch(e){}}try{PIPW.requestAnimationFrame(loop)}catch(e){setTimeout(loop,250)}};loop()}
 function pipSet(){const w=PIPW;if(!w||w.closed)return;const d=w.document,p=PP,n=Date.now(),h=d.getElementById('pph'),t=d.getElementById('ppt'),b=d.getElementById('ppb');if(!h)return;
  h.textContent=!p?PL('🍅 POMODORO','🍅 POMODORO'):p.ph=='livre'?PL('∞ FOCO LIVRE','∞ FREE FOCUS'):p.ph=='foco'?PL('🍅 FOCO','🍅 FOCUS'):PL('☕ PAUSA','☕ BREAK');
  t.textContent=!p?'25:00':p.ph=='livre'?mmss(ppEl(p)):mmss(p.paused?(+p.left||0):p.end-n);
  const st=(p?(p.paused?'P':'R'):'N')+(p?p.ph:'');if(b.dataset.st!==st){b.dataset.st=st;
-  b.innerHTML=!p?`<button class="p" data-a="go">▶ ${PL('Foco 25 min','Focus 25 min')}</button>`:`<button class="p" data-a="pause">${p.paused?'▶ '+PL('Retomar','Resume'):'❚❚ '+PL('Pausar','Pause')}</button><button data-a="stop">■ ${PL('Parar','Stop')}</button>`;
-  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{const a=x.dataset.a;if(a=='go')ppGo('foco');else if(a=='pause')ppPause();else ppStop();pipSet()})}}
+  b.innerHTML=!p?`<button class="p" data-a="go">▶ ${PL('Foco 25 min','Focus 25 min')}</button><button data-a="free">∞ ${PL('Foco livre','Free focus')}</button>`:`<button class="p" data-a="pause">${p.paused?'▶ '+PL('Retomar','Resume'):'❚❚ '+PL('Pausar','Pause')}</button><button data-a="stop">■ ${PL('Parar','Stop')}</button>`+(p.ph=='pausa'?`<button data-a="go">▶ ${PL('Pular pausa','Skip break')}</button>`:'');
+  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{const a=x.dataset.a;if(a=='go')ppGo('foco');else if(a=='free')ppGo('livre');else if(a=='pause')ppPause();else ppStop();pipSet()})}
+ const sb=d.getElementById('pps');if(sb)sb.textContent=!p?PL('Escolha um modo','Choose a mode'):p.paused?PL('pausado','paused'):p.ph=='livre'?PL('+15 XP e +10 moedas a cada 25 min','+15 XP and +10 coins every 25 min'):p.ph=='foco'?PL('foco de 25 min','25-min focus'):PL('pausa de 5 min','5-min break')}
 
 </script></body></html>
