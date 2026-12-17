@@ -7514,11 +7514,17 @@ function pcTorch(x,ox,Hh,a,t){const k=Hh/64,R=(p,d,w,h,col)=>{x.fillStyle=col;x.
  [[30,.05],[20,.06],[12,.08]].forEach(([r,al])=>{x.fillStyle=`rgba(255,140,40,${(al*(1+f*.12)).toFixed(3)})`;x.beginPath();x.arc(ox+a*k,13*k,r*k,0,6.2832);x.fill()});
  R(a-.6,17,1.8,10,'#6a4524');R(a-2,15,4.6,1.8,'#4a3320');R(a-2,15,4.6,.6,'#7a5a34');R(a-1.4,15-h,3.4,h,'#ff6a1f');R(a-.9,15-h*.75,2.4,h*.75,'#ffa82a');R(a-.4,15-h*.45,1.4,h*.45,'#ffe14d')}
 
-/* prévia na tela de login: herói de exemplo contra um monstro que muda a cada 8 s */
-var PCDEMO=['orc','gob','kra','lic','dra','gol','esq','vam'],PCDi=0,PCDt=0;
-function pcPrev(){const ids=PCDEMO.filter(i=>MB[i]);if(!ids.length)ids.push(Object.keys(MB)[0]);const id=ids[PCDi%ids.length];
- pcScenePrep({name:'',cls:'Guerreiro',skin:1,hair:2,hc:1,eyes:0,exp:0,sex:0,eq:{weap:(IT.find(i=>i.t=='weap'&&i.k>=3)||{}).id},pets:['p1'],pl:{},pd:{},pi:{},mon:{id,hp:1,max:1}});pcSceneDraw();
- clearTimeout(PCDt);PCDt=setTimeout(()=>{if(!PCH&&document.getElementById('pcsc')){PCDi++;pcPrev()}},8000)}
+/* v119c: prévia na tela de login: o monstro muda a cada 2 s e o herói muda a cada 4 s (classe, equipamentos e pet sorteados) */
+var PCDEMO=['orc','gob','kra','lic','dra','gol','esq','vam','dem','min','cer','med','obs','qui','fen','jor','anu','esf','tng','yuk'],PCDi=0,PCDt=0,PCDh=null,PCDn=0;
+function pcDemoHero(){const r=a=>a[Math.floor(Math.random()*a.length)],CLS=Object.keys(typeof CL=='object'&&CL?CL:{Guerreiro:1}),cls=r(CLS),Z=['head','body','feet','weap'],eq={},mode=Math.random();
+ const set=pre=>{const ids=[...new Set(IT.filter(i=>i.id.startsWith(pre)&&!i.off).map(i=>i.id.split('_')[1]))];return ids.length?r(ids):null};
+ if(mode<.5){const k=1+Math.floor(Math.random()*6);Z.forEach(z=>{const L=IT.filter(i=>i.cl==cls&&i.t==z);if(!L.length)return;const it=L.reduce((b,i)=>Math.abs((i.k||1)-k)<Math.abs((b.k||1)-k)?i:b,L[0]);eq[z]=it.id})}
+ else{const pre=mode<.78?'ad_':'pr_',sid=set(pre);Z.forEach(z=>{const id=sid?pre+sid+'_'+z[0]:null;if(id&&BYID[id])eq[z]=id;else{const L=IT.filter(i=>i.cl==cls&&i.t==z);if(L.length)eq[z]=r(L).id}})}
+ const P=IT.filter(i=>i.t=='pet').map(i=>i.id);
+ return {name:'',cls,skin:Math.floor(Math.random()*4),hair:Math.floor(Math.random()*8),hc:Math.floor(Math.random()*6),eyes:0,exp:0,sex:Math.random()<.5?0:1,eq,pets:P.length?[r(P)]:[],pl:{},pd:{},pi:{}}}
+function pcPrev(){const ids=PCDEMO.filter(i=>MB[i]);if(!ids.length)ids.push(Object.keys(MB)[0]);if(!PCDh)PCDh=pcDemoHero();const id=ids[PCDi%ids.length];
+ try{pcScenePrep({...PCDh,mon:{id,hp:1,max:1}})}catch(e){PCDh=null;return}pcSceneDraw();
+ clearTimeout(PCDt);PCDt=setTimeout(()=>{if(!PCH&&document.getElementById('pcsc')){PCDi++;PCDn++;if(PCDn%2==0)PCDh=pcDemoHero();pcPrev()}},2000)}
 /* Siga no Instagram e ganhe 100 moedas (1 vez por herói): o pedido vai pela fila e o celular entrega */
 var PCig=0;
 function pcIgDone(){try{return !!(PCH&&PCH.igR)||localStorage.getItem('cfpc_ig')=='1'}catch(e){return !!(PCH&&PCH.igR)}}
@@ -7662,5 +7668,7 @@ function pcEv(){return withH(()=>{const L=evList();
   return `<div class="pevb${d==0?' pevh':''}">${d==0?`<b class="pevn">🎉</b><span class="pevu">${PL('É hoje!','It’s today!')}</span>`:`<b class="pevn">${d}</b><span class="pevu">${d==1?PL('dia','day'):PL('dias','days')}</span>`}<span class="pevt" translate="no">${esc(e.n)}</span><span class="pevd">${dt}</span></div>`}).join('');
  return `<div class="pevh2"><h3>⏳ ${PL('CONTAGEM REGRESSIVA','COUNTDOWN')}</h3><span class="pevf">${PL('Adicione ou edite as datas no app do celular.','Add or edit dates in the phone app.')}</span></div>
  ${L.length?`<div class="pevg">${box}</div>`:`<p class="pevf pev0">${PL('Nenhuma data cadastrada. No app do celular, cadastre até 10 datas importantes (férias, prova, viagem) e veja aqui quantos dias faltam.','No dates yet. In the phone app, add up to 10 important dates (vacation, exam, trip) and see here how many days are left.')}</p>`}`})}
+/* v119b: desenha de novo depois que todas as variáveis do PC existem (logo, mascote e Instagram apareciam como 'undefined' para quem não fez login) */
+try{setTimeout(()=>{try{render()}catch(e){}},0)}catch(e){}
 
 </script></body></html>
