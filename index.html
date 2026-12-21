@@ -847,16 +847,20 @@ body.rpmod{overflow:hidden}
 .rpins{font:10px 'Press Start 2P',system-ui,sans-serif;color:var(--ac);white-space:nowrap;align-self:center;border:2px solid var(--ln);border-radius:6px;padding:8px}
 /* etiquetas */
 .rptg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 0}
-.rptg button{border:2px solid var(--ln);border-radius:6px;background:transparent;padding:5px 2px;font-size:10px;color:var(--mut);line-height:1.2}
-.rptg button b{display:block;font:7px 'Press Start 2P',system-ui,sans-serif;margin-bottom:3px;color:var(--ink)}
-.rptg button.on{border-color:var(--ac);color:var(--ac)}.rptg button.on b{color:var(--ac)}
-.rptc{flex:none;border:2px solid var(--ln);border-radius:5px;background:transparent;padding:4px 5px;font:7px 'Press Start 2P',system-ui,sans-serif;color:var(--mut);margin-left:4px;align-self:center}
+.rptg button{border:2px solid currentColor;border-radius:6px;background:transparent;padding:5px 2px;font-size:10px;color:inherit;opacity:.55;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.rptg button b{display:block;font:7px 'Press Start 2P',system-ui,sans-serif;margin-bottom:3px;color:inherit}
+.rptg button.on{opacity:1;border-color:#e8a830;background:#e8a83033;font-weight:700}
+.rptc{flex:none;border:2px solid var(--ln);border-radius:5px;background:transparent;padding:4px 5px;font:7px 'Press Start 2P',system-ui,sans-serif;color:var(--mut);white-space:nowrap}
+.rpmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.rptxw{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.rptxw .tx{flex:none!important;max-width:100%;margin-right:0!important}
+.rptxw .tkd{margin:0}
 .rptc.tFOR{color:#e5555d;border-color:#e5555d88}.rptc.tINT{color:#6aa8ff;border-color:#6aa8ff88}.rptc.tSAB{color:#b07cff;border-color:#b07cff88}.rptc.tCON{color:#5ec27a;border-color:#5ec27a88}.rptc.tCAR{color:#ff7eb6;border-color:#ff7eb688}
 /* Encontro e rolagem pendente (no Calabouço) */
 .rpeb{display:flex;gap:12px;align-items:center;background:#1a1012;border:3px solid #3a2a24;border-radius:6px;padding:8px;color:#f3ece2}
 .rpet{position:relative;width:86px;height:110px;flex:none;overflow:hidden;border:2px solid #4a3530}
 .rpet canvas{position:absolute;image-rendering:pixelated}.rpebg{inset:0;width:100%;height:100%;object-fit:cover}.rpesp{left:50%;bottom:2px;width:84px;transform:translateX(-50%)}
-.rpex small{display:block;font-size:11px;color:#e8b43a;margin-bottom:6px}.rpex b{display:block;font:9px/1.7 'Press Start 2P',system-ui,sans-serif;text-transform:uppercase}.rpex i{display:block;font-style:normal;font-size:12px;color:#a99c8e;margin-top:6px}
+.rpex{flex:1;min-width:0}.rpex small{display:block;font-size:11px;color:#e8b43a;margin-bottom:6px}.rpex b{display:block;font:9px/1.7 'Press Start 2P',system-ui,sans-serif;text-transform:uppercase}.rpex i{display:block;font-style:normal;font-size:12px;color:#a99c8e;margin-top:6px}
 .rppd{border-color:var(--ac)}
 #nav button[data-t="calabouco"]{position:relative}#nav button.rpbadge::after{content:attr(data-rpn);position:absolute;top:2px;right:18%;background:var(--bad);color:#fff;font:8px 'Press Start 2P',system-ui,sans-serif;padding:3px 4px;border-radius:8px}
 .rpul{margin:6px 0 10px;padding-left:20px}.rpul li{margin:4px 0}
@@ -875,6 +879,8 @@ body.rpmod{overflow:hidden}
 .rpfi{background:#17100f;border:3px solid #33251f;padding:10px 12px;margin-bottom:12px;font-size:13px}.rpfi b{color:#e8b43a}.rpfi small{display:block;color:#a99c8e;margin-top:6px;font-size:12px}
 .rpfrs{display:flex;flex-direction:column;gap:8px}
 .rpfr{display:grid;grid-template-columns:58px 46px 1fr 34px;gap:10px;align-items:center;background:#17100f;border:3px solid #33251f;padding:10px;box-shadow:inset 0 0 0 2px #000}.rpfr.mn{border-color:#6a4a2a}
+.rpfd{min-width:0}
+@media(max-width:400px){.rpfr{grid-template-columns:auto 1fr auto;row-gap:8px}.rpfr .rpfa{grid-column:1;grid-row:1}.rpfr .rpfv{grid-column:2;grid-row:1;text-align:left}.rpfr>button,.rpfr>span{grid-column:3;grid-row:1}.rpfr .rpfd{grid-column:1/-1;grid-row:2}}
 .rpfa b{display:block;font:11px 'Press Start 2P',system-ui,sans-serif;color:#e8b43a}.rpfa small{display:block;font-size:11px;color:#a99c8e;margin-top:5px}
 .rpfv{text-align:center}.rpfv span{font:20px 'Press Start 2P',system-ui,sans-serif}.rpfv i{display:block;font-style:normal;color:#ff7a7a;font-size:11px;margin-top:4px}
 .rpfb{font-size:12px}.rpfb u{text-decoration:none;color:#e8b43a;margin-left:4px}.rpfb em{font-style:normal;color:#a99c8e;font-size:11px}
@@ -943,6 +949,12 @@ body.rpmod{overflow:hidden}
 .rpdres .rq1,.rpdres .rq2,.rpdres .rq3,.rpdres .rq4{opacity:0;animation:rpp .3s steps(3) forwards}.rpdres .rq1{animation-delay:.1s}.rpdres .rq2{animation-delay:.4s}.rpdres .rq3{animation-delay:.7s}.rpdres .rq4{animation-delay:1.1s}.rpdres .rq5{opacity:0;animation:rpstamp .35s steps(4) 1.35s forwards}
 @keyframes rpp{0%{opacity:0;transform:translateY(10px) scale(.6)}70%{opacity:1;transform:translateY(-3px) scale(1.12)}100%{opacity:1;transform:none}}@keyframes rpstamp{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
 #rpdb{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto}
+/* v119b: textos nunca espremidos. Linhas de item quebram o botão para baixo quando a tela é estreita */
+#app,#mbox{overflow-wrap:break-word}
+.it{flex-wrap:wrap;row-gap:6px}
+.it>span:first-child{flex:1 1 210px;min-width:0}
+.hs .it>span:first-child{flex:initial}
+.it>.btn{margin-left:auto}
 #nav{display:none!important}
 #app.pcm{max-width:1100px!important;margin:0 auto;columns:auto!important;column-count:auto!important;display:block}
 header{display:none!important}
@@ -1887,7 +1899,7 @@ function rpFicha(){const r=rpS();rpRoot();const el=document.getElementById('rpf'
 function rpFichaX(){const el=document.getElementById('rpf');if(el)el.hidden=true;document.body.classList.remove('rpmod');render()}
 function rpFichaDraw(){const r=rpS(),m=rpMain(),n=Date.now(),el=document.getElementById('rpf');if(!el)return;
  const rows=RA.map(a=>{const v=rpEff(a),nd=rpNeed(r.a[a]),seg=a==='VON'?'':`<div class="rpseg">${Array.from({length:nd},(_,i)=>`<i class="${i<r.tr[a]?'on':''}"></i>`).join('')}</div>`,sc=r.scar&&r.scar.at===a;
-  return `<div class="rpfr${a===m?' mn':''}"><div class="rpfa"><b>${RAB(a)}</b><small>${RAN(a)}</small></div><div class="rpfv"><span>${v}</span>${sc?'<i>−2</i>':''}</div><div><div class="rpfb">${PL('Bônus no dado','Dice bonus')} <u>+${rpBon(a)}</u>${a===m?' <em>'+PL('+2 da classe','+2 from class')+'</em>':''}</div>${seg}<div class="rpfs">${RSRC(a)}</div><div class="rpfs">${RFX(a)}</div></div>${r.free&&r.a[a]<20?`<button class="rpplus" onclick="rpSpend('${a}')" aria-label="+1 ${RAN(a)}">+</button>`:'<span></span>'}</div>`}).join('');
+  return `<div class="rpfr${a===m?' mn':''}"><div class="rpfa"><b>${RAB(a)}</b><small>${RAN(a)}</small></div><div class="rpfv"><span>${v}</span>${sc?'<i>−2</i>':''}</div><div class="rpfd"><div class="rpfb">${PL('Bônus no dado','Dice bonus')} <u>+${rpBon(a)}</u>${a===m?' <em>'+PL('+2 da classe','+2 from class')+'</em>':''}</div>${seg}<div class="rpfs">${RSRC(a)}</div><div class="rpfs">${RFX(a)}</div></div>${r.free&&r.a[a]<20?`<button class="rpplus" onclick="rpSpend('${a}')" aria-label="+1 ${RAN(a)}">+</button>`:'<span></span>'}</div>`}).join('');
  const L=r.log.slice(-12).reverse();
  const fate=rpOpen('fate')?rpFateHTML():'';
  const skins=(r.skins||[]).length?`<div class="rplb">${PL('Skin do dado','Dice skin')}</div><div class="rpsk">${['','prim'].concat((r.skins||[]).filter(s=>s!=='prim')).map(s=>`<button class="${(r.skin||'')===s?'on':''}" onclick="rpSkin('${s}')">${s==='prim'?PL('Dado dos Primeiros','First Ones\' Die'):PL('Carmesim','Crimson')}</button>`).join('')}</div>`:'';
@@ -6329,7 +6341,7 @@ function dutyPun(miss){
  toast('⚠ '+miss.length+' dever(es) da Forja sem cumprir: '+nm+' atacou '+hits+(hits>1?' vezes':' vez')+(lost>0?' (-'+lost+' HP)':''))}
 const rwHTML=(c,x)=>`<span class="rw" title="Recompensa: +${c} moedas e +${x} XP"><span>+${c}${ic('moeda',14)}</span><span>+${x} XP</span></span>`;
 function forgeHTML(){const k=dayKey(),DU=S.duties.filter(d=>dvDue(d)),n=DU.length,dn=DU.filter(d=>d.last===k).length;
- const rows=S.duties.map(d=>{const on=d.last===k,du=dvDue(d);return`<div class="dv${on?' on':''}${du?'':' off'}" data-dv="${d.id}"><button class="cb${on?' on':''}" aria-label="${on?'Desmarcar dever (feito hoje)':du?'Marcar dever como feito':'Marcar dever como feito (fora do dia, vale como extra)'}" onclick="${on?'undoDuty':'doDuty'}('${d.id}')"></button><span class="tx"><span translate="no">${esc(d.t)}</span><span class="dvr">${dvLbl(d)}${du?'':' · '+PL('hoje é extra','extra today')}</span>${rmOk(d.rm)?`<span class="dvr">🔔 ${d.rm}</span>`:''}</span>${rpTgChip('d',d)}${bellB('d',d)}<button class="xx" aria-label="Excluir dever" onclick="delDuty('${d.id}')">✕</button></div>`}).join('');
+ const rows=S.duties.map(d=>{const on=d.last===k,du=dvDue(d);return`<div class="dv${on?' on':''}${du?'':' off'}" data-dv="${d.id}"><button class="cb${on?' on':''}" aria-label="${on?'Desmarcar dever (feito hoje)':du?'Marcar dever como feito':'Marcar dever como feito (fora do dia, vale como extra)'}" onclick="${on?'undoDuty':'doDuty'}('${d.id}')"></button><span class="tx"><span translate="no">${esc(d.t)}</span><span class="dvr">${dvLbl(d)}${du?'':' · '+PL('hoje é extra','extra today')}</span>${rmOk(d.rm)?`<span class="dvr">🔔 ${d.rm}</span>`:''}<span class="rpmeta">${rpTgChip('d',d)}</span></span>${bellB('d',d)}<button class="xx" aria-label="Excluir dever" onclick="delDuty('${d.id}')">✕</button></div>`}).join('');
  return`<div class="fd"><div class="fdi"><h2 class="tc">${ic('forja',28)}<span class="ht">DEVERES DA FORJA</span></h2><p class="rwt">+${DV_C} moedas e +${DV_X} XP por dever cumprido</p><p class="fm">Os hábitos de todo dia. Renovam-se à meia-noite. Segure um dever para mudar a ordem. Toque duas vezes no texto para editar.</p>${n?`<p class="fcn">${dn}/${n} FEITOS HOJE</p>`:''}${rows||'<p class="fm">Nenhum dever ainda. Cadastre o que você quer cumprir todos os dias: acordar antes das 6, alongar, arrumar a cama, tomar 2 L de água...</p>'}<div class="dvl" role="group" aria-label="Repetição do novo dever">${DVR.map(r=>`<button class="${dvRp==r[0]?'on':''}" onclick="dvSet('${r[0]}')">${r[1]}</button>`).join('')}</div>${dvRp=='days'?`<div class="dvw" role="group" aria-label="Dias da semana">${WDS.map((w,i)=>`<button class="${dvWd.includes(i)?'on':''}" onclick="dvTog(${i})">${w}</button>`).join('')}</div>`:''}${rpTgPick()}<div class="row" style="margin-top:10px"><input id="dv" maxlength="80" style="flex:1;width:auto" placeholder="Novo dever (ex.: Alongar)" oninput="rpSug(this.value)" onkeydown="if(event.key=='Enter')addDuty()"><button class="btn" onclick="addDuty()">+</button></div></div></div>`}
 /* v91: lembrete por tarefa (sino) + "Notificações do dia" */
 const BELL='<svg class="bsv" viewBox="0 0 8 8" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="1" fill="#c8962a"/><rect x="2" y="1" width="4" height="1" fill="#ffd23f"/><rect x="1" y="2" width="6" height="3" fill="#ffd23f"/><rect x="2" y="2" width="1" height="2" fill="#fff4b0"/><rect x="0" y="5" width="8" height="1" fill="#e0a830"/><rect x="3" y="6" width="2" height="1" fill="#9a6410"/></svg>';
@@ -6353,7 +6365,7 @@ let _rmSeen={};function rmTick(){if(!S)return;const n=new Date(),hm=n.toTimeStri
   mo(`<h2>🔔 LEMBRETE</h2><p class="dlq" translate="no">«${esc(x.o.t)}»</p><p class="mut">Está na hora, herói!</p><button class="btn" style="width:100%" onclick="sosX()">Bora!</button>`,'var(--ac)')})}
 setInterval(rmTick,2e4);
 function questsHTML(){const L=S.tasks.map(t=>({k:'t',o:t}));GH.slice().sort((a,b)=>a.ix-b.ix).forEach(g=>L.splice(Math.min(g.ix,L.length),0,{k:'g',o:g}));
- const rows=L.map(e=>e.k=='t'?`<div class="ms" data-id="${e.o.id}"><button class="cb" aria-label="Quebrar o selo: marcar missão como feita" onclick="doTask('${e.o.id}')"></button><span class="tx" translate="no">${esc(e.o.t)}${rmOk(e.o.rm)?`<small class="rmt">🔔 ${e.o.rm}</small>`:''}</span><span class="tkd l${e.o.lv|0}">${TKL[e.o.lv|0][0]}</span>${rpTgChip('t',e.o)}${bellB('t',e.o)}<button class="xx" aria-label="Excluir missão" onclick="delTask('${e.o.id}')">✕</button></div>`:`<div class="ms cu" data-gh="${e.o.id}"><span class="cb on"></span><span class="tx" translate="no">${esc(e.o.t)}</span><span class="tkd l${e.o.lv|0}">${TKL[e.o.lv|0][0]}</span>${[8,22,36,50,64,78,90].map((p,i)=>`<i class="wp" style="left:${p}%;--d:${.5+i*.07}s"></i>`).join('')}</div>`).join('');
+ const rows=L.map(e=>e.k=='t'?`<div class="ms" data-id="${e.o.id}"><button class="cb" aria-label="Quebrar o selo: marcar missão como feita" onclick="doTask('${e.o.id}')"></button><span class="rptxw"><span class="tx" translate="no">${esc(e.o.t)}${rmOk(e.o.rm)?`<small class="rmt">🔔 ${e.o.rm}</small>`:''}</span><span class="rpmeta"><span class="tkd l${e.o.lv|0}">${TKL[e.o.lv|0][0]}</span>${rpTgChip('t',e.o)}</span></span>${bellB('t',e.o)}<button class="xx" aria-label="Excluir missão" onclick="delTask('${e.o.id}')">✕</button></div>`:`<div class="ms cu" data-gh="${e.o.id}"><span class="cb on"></span><span class="tx" translate="no">${esc(e.o.t)}</span><span class="tkd l${e.o.lv|0}">${TKL[e.o.lv|0][0]}</span>${[8,22,36,50,64,78,90].map((p,i)=>`<i class="wp" style="left:${p}%;--d:${.5+i*.07}s"></i>`).join('')}</div>`).join('');
  const n=S.tasks.length;
  return`<div class="pg"><div class="rl"><i></i></div><div class="qp"><div class="q2"><div class="q3"><div class="qh tc"><h2>MISSÕES DO HERÓI</h2></div><p class="rwt">Fácil +5 moedas e +10 XP · Média +10 e +15 · Difícil +15 e +20</p>${nightOn()?`<p class="rwt ntq">🌙 ${PL('Modo noite: recompensas pela metade até as 5:00','Night mode: rewards halved until 5:00 AM')}</p>`:''}${rows?rows+(S.tasks.length>1?'<p class="qhint">Segure uma missão para mudar a ordem.</p>':''):'<p class="qe">Tarefas avulsas do dia</p>'}<div class="tkl" role="group" aria-label="Dificuldade da nova missão">${TKL.map((q,i)=>`<button class="l${i}${tkLv==i?' on':''}" aria-pressed="${tkLv==i}" onclick="tkSet(${i})">${q[0]}</button>`).join('')}</div>${rpTgPick()}<div class="qa"><input id="tk" maxlength="80" placeholder="Nova missão..." oninput="rpSug(this.value)" onkeydown="if(event.key=='Enter')addTask()"><button class="btn" onclick="addTask()">ESCREVER</button></div><button class="btn g tkrb" onclick="tkRep()">📋 Relatório de Missões do Dia${tlogDay().length?` (${tlogDay().length})`:''}</button><button class="btn g tkrb" onclick="schedOpen()">⏰ ${PL('Missões Programadas','Scheduled Quests')}${(S.sched||[]).length?` (${S.sched.length})`:''}</button></div></div></div></div>`}
 /* v97: Missões Programadas: ficam numa gaveta e entram na lista principal no dia marcado */
